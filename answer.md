@@ -22,8 +22,10 @@ GET /orders?page=1&size=10                 # second page of 10 orders
 
 
 ### todo
-- solve build warning 
-'''2026-12-09T15:39:03.900+13:00  WARN 48272 --- [nio-8080-exec-1] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+- solved build warning with @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO)
+
+
+__Root causes identified:__'''2026-12-09T15:39:03.900+13:00  WARN 48272 --- [nio-8080-exec-1] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
   For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
   or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
   ```

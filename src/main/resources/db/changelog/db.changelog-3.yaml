@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 3-schema-products
+      author: developer@securitease.com
+      changes:
+        - sqlFile:
+            path: db/changelog/schema_products.sql
+  - changeSet:
+      id: 3-data-products
+      author: developer@securitease.com
+      changes:
+        - sqlFile:
+            path: db/changelog/data_products.sql

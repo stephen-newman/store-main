@@ -17,6 +17,6 @@ spring:
         default-page-size: 20
         max-page-size: 100
   cache:
-    cache-names: orders,customers
+    cache-names: orders,customers,products
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml

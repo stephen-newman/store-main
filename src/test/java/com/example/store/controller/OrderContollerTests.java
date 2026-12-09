@@ -1,6 +1,7 @@
 package com.example.store.controller;
 
 import com.example.store.dto.OrderDTO;
+import com.example.store.dto.ProductOrderDTO;
 import com.example.store.entity.Customer;
 import com.example.store.entity.Order;
 import com.example.store.mapper.CustomerMapper;
@@ -78,7 +79,8 @@ class OrderControllerTests {
     @Test
     void testGetOrder() throws Exception {
         when(orderRepository.findOrders(any(Pageable.class)))
-                .thenReturn(new PageImpl<>(List.of(new OrderDTO(order.getId(), order.getDescription()))));
+                .thenReturn(new PageImpl<>(List.of(new OrderDTO(
+                        order.getId(), order.getDescription(), List.of()))));
 
         mockMvc.perform(get("/orders"))
                 .andExpect(status().isOk())

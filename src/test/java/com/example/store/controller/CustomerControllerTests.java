@@ -62,4 +62,15 @@ class CustomerControllerTests {
                 .andExpect(jsonPath("$..name").value("John Doe"));
         ;
     }
+
+    @Test
+    void testGetCustomersByNameQuery() throws Exception {
+        when(customerRepository.findByNameContainingIgnoreCase("john"))
+                .thenReturn(List.of(customer));
+
+        mockMvc.perform(get("/customer")
+                        .param("query", "john"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$..name").value("John Doe"));
+    }
 }

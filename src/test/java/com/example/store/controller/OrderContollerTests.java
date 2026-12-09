@@ -78,9 +78,8 @@ class OrderControllerTests {
 
     @Test
     void testGetOrder() throws Exception {
-        when(orderRepository.findOrders(any(Pageable.class)))
-                .thenReturn(new PageImpl<>(List.of(new OrderDTO(
-                        order.getId(), order.getDescription(), List.of()))));
+        when(orderRepository.findAll(any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(order)));
 
         mockMvc.perform(get("/orders"))
                 .andExpect(status().isOk())

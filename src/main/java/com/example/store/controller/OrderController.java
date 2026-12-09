@@ -24,7 +24,8 @@ public class OrderController {
 
     @GetMapping
     public Page<OrderDTO> getAllOrders(Pageable pageable) {
-        return orderRepository.findOrders(pageable);
+        return orderRepository.findAll(pageable)
+                .map(orderMapper::orderToOrderDTO);
     }
 
     @GetMapping("/{id}")

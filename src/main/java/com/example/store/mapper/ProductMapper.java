@@ -9,10 +9,12 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Mapper(componentModel = "spring")
 public interface ProductMapper {
-    @Mapping(target = "orderIds", source = "orders")
+
+    @Mapping(target = "orderIds", expression = "java(mapOrderIds(product.getOrders()))")
     ProductDTO productToProductDTO(Product product);
 
     ProductOrderDTO productToProductOrderDTO(Product product);
@@ -23,6 +25,6 @@ public interface ProductMapper {
         if (orders == null) {
             return null;
         }
-        return orders.stream().map(Order::getId).toList();
+        return orders.stream().map(Order::getId).collect(Collectors.toList());
     }
 }

@@ -58,9 +58,9 @@ class ProductControllerTests {
 
     @Test
     void testGetAllProducts() throws Exception {
-        when(productRepository.findProducts(any(org.springframework.data.domain.Pageable.class)))
+        when(productRepository.findAll(any(org.springframework.data.domain.Pageable.class)))
                 .thenReturn(new org.springframework.data.domain.PageImpl<>(
-                        List.of(new ProductDTO(1L, "Widget", List.of(1L, 3L)))));
+                        List.of(product)));
 
         mockMvc.perform(get("/products"))
                 .andExpect(status().isOk())
@@ -69,7 +69,7 @@ class ProductControllerTests {
 
     @Test
     void testGetProductById() throws Exception {
-        when(productRepository.findById(1L))
+        when(productRepository.findProductById(1L))
                 .thenReturn(Optional.of(product));
 
         mockMvc.perform(get("/products/1"))

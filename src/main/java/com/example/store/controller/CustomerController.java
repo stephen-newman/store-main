@@ -7,10 +7,10 @@ import com.example.store.repository.CustomerRepository;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/customers")
@@ -21,14 +21,15 @@ public class CustomerController {
     private final CustomerMapper customerMapper;
 
     @GetMapping
-    public List<CustomerDTO> getAllCustomers(@RequestParam(required = false) String query) {
-        List<Customer> customers;
+    public Page<CustomerDTO> getAllCustomers(@RequestParam(required = false) String query,
+                                             Pageable pageable) {
+        Page<Customer> customers;
         if (query != null && !query.isBlank()) {
-            customers = customerRepository.findByNameContainingIgnoreCase(query);
+            customers = customerRepository.findByNameContainingIgnoreCase(query, pageable);
         } else {
-            customers = customerRepository.findAll();
+            customers = customerRepository.findAll(pageable);
         }
-        return customerMapper.customersToCustomerDTOs(customers);
+        return customers.map(customerMapper::customerToCustomerDTO);
     }
 
     @PostMapping

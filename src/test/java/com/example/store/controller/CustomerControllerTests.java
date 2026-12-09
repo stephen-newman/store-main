@@ -14,11 +14,16 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.util.List;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageImpl;
 
+import static org.mockito.Mockito.any;
+import static org.mockito.Mockito.eq;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+import java.util.List;
 
 @WebMvcTest(CustomerController.class)
 @ComponentScan(basePackageClasses = CustomerMapper.class)
@@ -55,7 +60,8 @@ class CustomerControllerTests {
 
     @Test
     void testGetAllCustomers() throws Exception {
-        when(customerRepository.findAll()).thenReturn(List.of(customer));
+        when(customerRepository.findAll(any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(customer)));
 
         mockMvc.perform(get("/customers"))
                 .andExpect(status().isOk())
@@ -64,8 +70,8 @@ class CustomerControllerTests {
 
     @Test
     void testGetCustomersByNameQuery() throws Exception {
-        when(customerRepository.findByNameContainingIgnoreCase("john"))
-                .thenReturn(List.of(customer));
+        when(customerRepository.findByNameContainingIgnoreCase(eq("john"), any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(customer)));
 
         mockMvc.perform(get("/customers")
                         .param("query", "john"))

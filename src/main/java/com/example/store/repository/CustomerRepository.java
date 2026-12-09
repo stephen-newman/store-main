@@ -2,11 +2,21 @@ package com.example.store.repository;
 
 import com.example.store.entity.Customer;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.lang.NonNull;
+
+import java.util.List;
 
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
 
-    List<Customer> findByNameContainingIgnoreCase(String name);
+    @EntityGraph(attributePaths = {"orders"})
+    @NonNull Page<Customer> findAll(@NonNull Pageable pageable);
+
+    @EntityGraph(attributePaths = {"orders"})
+    @NonNull Page<Customer> findByNameContainingIgnoreCase(@NonNull String name, @NonNull Pageable pageable);
+
+    @NonNull List<Customer> findByNameContainingIgnoreCase(@NonNull String name);
 }

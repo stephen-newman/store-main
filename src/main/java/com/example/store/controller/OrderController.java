@@ -7,6 +7,7 @@ import com.example.store.repository.OrderRepository;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -27,6 +28,7 @@ public class OrderController {
     }
 
     @GetMapping("/{id}")
+    @Cacheable(value = "orders", key = "#id")
     public ResponseEntity<OrderDTO> getOrderById(@PathVariable Long id) {
         return orderRepository.findById(id)
                 .map(order -> ResponseEntity.ok(orderMapper.orderToOrderDTO(order)))

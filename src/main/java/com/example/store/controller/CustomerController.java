@@ -7,9 +7,11 @@ import com.example.store.repository.CustomerRepository;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -30,6 +32,14 @@ public class CustomerController {
             customers = customerRepository.findCustomers(pageable);
         }
         return customers;
+    }
+
+    @GetMapping("/{id}")
+    @Cacheable(value = "customers", key = "#id")
+    public ResponseEntity<CustomerDTO> getCustomerById(@PathVariable Long id) {
+        return customerRepository.findById(id)
+                .map(customer -> ResponseEntity.ok(customerMapper.customerToCustomerDTO(customer)))
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping

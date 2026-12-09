@@ -23,13 +23,13 @@ public class CustomerController {
     @GetMapping
     public Page<CustomerDTO> getAllCustomers(@RequestParam(required = false) String query,
                                              Pageable pageable) {
-        Page<Customer> customers;
+        Page<CustomerDTO> customers;
         if (query != null && !query.isBlank()) {
-            customers = customerRepository.findByNameContainingIgnoreCase(query, pageable);
+            customers = customerRepository.searchCustomers(query, pageable);
         } else {
-            customers = customerRepository.findAll(pageable);
+            customers = customerRepository.findCustomers(pageable);
         }
-        return customers.map(customerMapper::customerToCustomerDTO);
+        return customers;
     }
 
     @PostMapping

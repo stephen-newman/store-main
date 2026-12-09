@@ -1,5 +1,6 @@
 package com.example.store.controller;
 
+import com.example.store.dto.CustomerDTO;
 import com.example.store.entity.Customer;
 import com.example.store.mapper.CustomerMapper;
 import com.example.store.repository.CustomerRepository;
@@ -60,8 +61,8 @@ class CustomerControllerTests {
 
     @Test
     void testGetAllCustomers() throws Exception {
-        when(customerRepository.findAll(any(Pageable.class)))
-                .thenReturn(new PageImpl<>(List.of(customer)));
+        when(customerRepository.findCustomers(any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(new CustomerDTO(customer.getId(), customer.getName()))));
 
         mockMvc.perform(get("/customers"))
                 .andExpect(status().isOk())
@@ -70,8 +71,8 @@ class CustomerControllerTests {
 
     @Test
     void testGetCustomersByNameQuery() throws Exception {
-        when(customerRepository.findByNameContainingIgnoreCase(eq("john"), any(Pageable.class)))
-                .thenReturn(new PageImpl<>(List.of(customer)));
+        when(customerRepository.searchCustomers(eq("john"), any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(new CustomerDTO(customer.getId(), customer.getName()))));
 
         mockMvc.perform(get("/customers")
                         .param("query", "john"))

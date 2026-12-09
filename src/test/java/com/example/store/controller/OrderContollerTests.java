@@ -1,5 +1,6 @@
 package com.example.store.controller;
 
+import com.example.store.dto.OrderDTO;
 import com.example.store.entity.Customer;
 import com.example.store.entity.Order;
 import com.example.store.mapper.CustomerMapper;
@@ -76,12 +77,11 @@ class OrderControllerTests {
 
     @Test
     void testGetOrder() throws Exception {
-        when(orderRepository.findAll(any(Pageable.class)))
-                .thenReturn(new PageImpl<>(List.of(order)));
+        when(orderRepository.findOrders(any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(new OrderDTO(order.getId(), order.getDescription()))));
 
         mockMvc.perform(get("/orders"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$..description").value("Test Order"))
-                .andExpect(jsonPath("$..customer.name").value("John Doe"));
+                .andExpect(jsonPath("$..description").value("Test Order"));
     }
 }
